@@ -1,6 +1,6 @@
 {
   "name": "chem-master",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "化学式マスター：イオンを組み立てて化学式を覚えるゲームと、酸・塩基のみわけゲーム",
   "main": "server.js",
   "scripts": {
@@ -10,7 +10,6 @@
     "node": ">=18"
   },
   "dependencies": {
-    "express": "^4.19.2",
-    "socket.io": "^4.7.5"
+    "express": "^4.19.2"
   }
 }
