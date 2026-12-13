@@ -192,7 +192,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .fb.ok h4{color:var(--ok)}.fb.ng h4{color:#ff8f99}
 .fb .ca{font-size:18px}
 .fb .ca b{font-size:22px}
-.fb .ex{font-size:16px;color:#e6eaff}
+.fb .fex{font-size:16px;color:#e6eaff}
 .nx{min-height:56px;border-radius:16px;font-size:19px;font-weight:800;margin-top:4px}
 .fb.ok .nx{background:var(--ok);color:#06331d;box-shadow:0 4px 0 #168a55}
 .fb.ng .nx{background:var(--ng);color:#fff;box-shadow:0 4px 0 #a3202d}
@@ -260,15 +260,104 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .abg small{color:var(--mute);font-weight:500}
 .mt2{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin-top:12px}
 .mt2 td{padding:9px 14px;border-bottom:1px solid var(--line)}
+/* ホームの i ボタン・章 */
+.mwrap{position:relative;display:grid}
+.mwrap .mcard{padding-right:54px}
+.ibtn{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:2px solid var(--mute);color:var(--ink);font:italic 800 19px/1 Georgia,"Times New Roman",serif;display:grid;place-items:center;background:var(--bg2)}
+.ibtn:hover,.ibtn:focus-visible{border-color:var(--gold);color:var(--gold)}
+.ib2{font:italic 800 19px/1 Georgia,"Times New Roman",serif}
+.ib2.on{background:var(--gold);color:#3a2600}
+.sec h3 small{color:var(--mute);font-size:13px;font-weight:500;margin-left:8px}
+.ic.neq{background:#e8590c}.ic.src{background:#5c7cfa}.ic.sort{background:#12b886}.ic.titr{background:#e64980}.ic.match{background:#7950f2}.ic.fill{background:#fab005;color:#3a2600}.ic.calc{background:#1c7ed6}
+/* 解説パネル */
+#info{position:fixed;left:0;right:0;bottom:0;max-height:62vh;z-index:18;background:var(--bg2);border-top:3px solid var(--gold);border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px #0009;animation:up .2s ease-out}
+#info[hidden]{display:none}
+.ihd{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
+.ihd b{flex:1;font-size:18px}
+.ibd{overflow:auto;padding:0 18px calc(20px + env(safe-area-inset-bottom));font-size:15px;line-height:1.7}
+.ibd h4{margin:14px 0 6px;font-size:16px;color:var(--gold)}
+.ibd ol,.ibd ul{margin:4px 0;padding-left:1.3em}
+.ibd p{margin:5px 0}
+.fbox{background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:800;font-size:16px;text-align:center;line-height:1.6}
+.itab{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}
+.itab td,.itab th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.itab th{color:var(--mute);font-weight:800;white-space:nowrap}
+@media(min-width:1000px){#info{left:auto;top:0;width:380px;max-height:none;border-radius:0;border-top:0;border-left:3px solid var(--gold)}
+ body.io .play,body.io .home,body.io .study{margin-right:390px}body.io #memo{right:380px}}
+/* 第3章の部品 */
+.tA{--bc:#ff7a1a;--hi:#ffa25c;--sd:#a84a00}.tB{--bc:#3d8ff0;--hi:#6fb0ff;--sd:#1d56a1}.ts{--bc:#e9eef6;--hi:#fff;--sd:#8e9ab0;color:#13203a}
+.eqb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--bg2);border-radius:20px;padding:12px}
+.term{display:flex;align-items:center;gap:6px}
+.term b{font-size:clamp(22px,4.5vw,30px)}
+.term b.off{opacity:.3;text-decoration:line-through}
+.vstep{display:flex;flex-direction:column;align-items:center;gap:2px}
+.vstep button{width:42px;height:34px;border-radius:10px;background:var(--card2);font-weight:800;font-size:18px;box-shadow:0 2px 0 var(--sh)}
+.vstep output{font-size:20px;font-weight:800;color:var(--gold);min-width:1.5em;text-align:center}
+.eqb .op{font-size:26px;color:var(--mute);font-weight:800}
+.zone.sz{min-height:84px;min-width:128px;padding:8px}
+.zone.sz .piece{min-width:104px}
+.fml.eqp{font-size:clamp(18px,4.2vw,28px)}
+.ts b{font-size:19px}
+.src2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zone .lbl{font-size:13px;color:var(--mute);font-weight:800}
+.qsub{color:var(--mute);font-weight:800;margin-top:6px}
+/* 線で結ぶ */
+.stage.mtc{max-width:880px;width:100%;margin:0 auto}
+.match{position:relative;background:var(--bg2);border-radius:22px;padding:14px 10px}
+.mrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;position:relative;z-index:2}
+.mrow.bot{margin-top:110px}
+.mc{background:var(--card2);border-radius:16px;padding:10px 6px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.35;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;position:relative;box-shadow:0 4px 0 var(--sh);border:3px solid transparent;overflow-wrap:anywhere}
+.mc svg{width:30px;height:56px;margin-bottom:4px;color:#d6e4ff}
+.mrow.bot .mc{font-weight:500;font-size:14px;background:var(--card)}
+.mc .dot{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--mute);border:3px solid var(--bg2)}
+.mrow.top .dot{bottom:-11px}.mrow.bot .dot{top:-11px}
+.mc.pk{border-color:var(--gold)}
+.mc.hv{border-color:var(--gold);background:#3a4a7a}
+.mlines{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.mhelp{text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:600px){.mc{font-size:13px;padding:8px 3px;min-height:76px}.mrow.bot .mc{font-size:12px}.mrow{gap:5px}.mc svg{width:24px;height:44px}}
+/* 計算 */
+.stage.num{max-width:720px;width:100%;margin:0 auto}
+.qtxt{font-size:clamp(18px,4.2vw,24px);font-weight:800;line-height:1.65;text-align:left;margin-top:6px}
+.ansbox{display:flex;align-items:baseline;justify-content:center;gap:10px;background:var(--bg2);border-radius:18px;padding:10px;min-height:70px;border:3px solid var(--line)}
+.ansbox .v{font-size:40px;font-weight:800;letter-spacing:.02em}
+.ansbox .v.ph{color:var(--line)}
+.ansbox .u{font-size:20px;color:var(--mute);font-weight:800}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.keys button{min-height:56px;border-radius:14px;background:var(--card2);font-size:24px;font-weight:800;box-shadow:0 4px 0 var(--sh)}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.keys .go{grid-column:4;grid-row:2/span 3;min-height:0;font-size:18px;background:var(--ok);color:#06331d;box-shadow:0 5px 0 #168a55}
+.keys .go:disabled{background:var(--card2);color:var(--mute);box-shadow:0 4px 0 var(--sh)}
+.keys .bk{font-size:20px}
+/* 滴定曲線・穴うめ */
+.curve{width:100%;max-width:380px;margin:6px auto 0;display:block}
+.vg.wide{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+@media(max-width:860px){.stage.num{padding-right:36px}}
+.sent{font-size:clamp(19px,4.3vw,25px);font-weight:800;line-height:1.8;text-align:left}
+.blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--acc);color:var(--acc);text-align:center;padding:0 6px;line-height:1.3}
+/* メモ用紙 */
+#memo{position:fixed;top:68px;bottom:0;right:0;width:0;z-index:15;transition:width .2s ease-out}
+#memo[hidden]{display:none}
+#mtab{position:absolute;left:-48px;top:28%;width:48px;height:96px;border-radius:16px 0 0 16px;background:var(--gold);color:#3a2600;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;box-shadow:-4px 4px 0 #0005}
+#mtab b{font-size:24px;line-height:1}
+.mbody{position:absolute;inset:0;overflow:hidden;background:#fffdf5;border-left:3px solid var(--gold);box-shadow:-10px 0 24px #0008;display:flex;flex-direction:column}
+.mtool{display:flex;gap:6px;padding:8px;background:#f1ead6;flex-wrap:nowrap;overflow:hidden}
+.mtool button{min-height:40px;padding:0 12px;border-radius:12px;background:#fff;color:#3a2f00;font-weight:800;font-size:14px;border:2px solid #e2d6b4;white-space:nowrap}
+.mtool button.on{background:#3a2f00;color:#fff;border-color:#3a2f00}
+.mpaper{position:relative;flex:1;overflow:hidden;background-color:#fffdf5;background-image:linear-gradient(#e3e9f5 1px,transparent 1px),linear-gradient(90deg,#e3e9f5 1px,transparent 1px);background-size:24px 24px;background-position:right top}
+#mcv{position:absolute;top:0;right:0;touch-action:none;cursor:crosshair}
 </style>
 <div id="fb" class="fb" aria-live="polite"></div>
 <div id="ov" hidden></div>
 <div id="toast" hidden></div>
+<aside id="info" hidden aria-label="解説"><div class="ihd"><b id="itl"></b><button class="x" data-act="iclose" aria-label="解説を閉じる">✕</button></div><div class="ibd" id="ibd"></div></aside>
+<div id="memo" hidden><button id="mtab" aria-label="メモ用紙を出す（左に引っぱると広がる）"><b id="marr">‹</b>メモ</button>
+ <div class="mbody"><div class="mtool"><button data-mtool="pen" class="on">ペン</button><button data-mtool="er">消しゴム</button><button data-mtool="clr">全部消す</button></div><div class="mpaper"><canvas id="mcv"></canvas></div></div></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const app=$('#app'),modal=$('#modal'),fb=$('#fb'),ov=$('#ov'),toastEl=$('#toast');
+const app=$('#app'),modal=$('#modal'),fb=$('#fb'),ov=$('#ov'),toastEl=$('#toast'),info=$('#info'),memo=$('#memo'),mcv=$('#mcv'),mctx=mcv.getContext('2d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUBD='₀₁₂₃₄₅₆₇₈₉',SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sub=n=>n>1?[...String(n)].map(d=>SUBD[d]).join(''):'';
@@ -353,24 +442,197 @@ const BL=[['HCl','NH₃','Cl⁻','NH₄⁺',0],['HCl','H₂O','Cl⁻','H₃O⁺'
  ['H₃O⁺','OH⁻','H₂O','H₂O',0],['HCO₃⁻','H₂O','CO₃²⁻','H₃O⁺',0],['HCO₃⁻','H₂O','H₂CO₃','OH⁻',1],['H₂SO₄','H₂O','HSO₄⁻','H₃O⁺',0],
  ['HCl','CH₃COO⁻','Cl⁻','CH₃COOH',0],['NH₄⁺','H₂O','NH₃','H₃O⁺',0]]
  .map((x,i)=>({key:'b:'+i,r:[x[0],x[1]],p:[x[2],x[3]],acid:x[4]}));
-const ITEM={};[...IONC,...MOLS,...AB,...BL].forEach(x=>ITEM[x.key]=x);
+// ---------- 第3章：中和と塩 ----------
+const ACIDS=[
+ {id:'HCl',f:'HCl',nm:'塩化水素',aq:'塩酸',v:1,an:'Cl',s:1},
+ {id:'HNO3',f:'HNO₃',nm:'硝酸',aq:'硝酸水溶液',v:1,an:'NO3',s:1},
+ {id:'H2SO4',f:'H₂SO₄',nm:'硫酸',aq:'硫酸水溶液',v:2,an:'SO4',s:1},
+ {id:'H3PO4',f:'H₃PO₄',nm:'リン酸',aq:'リン酸水溶液',v:3,an:'PO4',s:0},
+ {id:'CH3COOH',f:'CH₃COOH',nm:'酢酸',aq:'酢酸水溶液',v:1,an:'CH3COO',s:0},
+ {id:'H2CO3',f:'H₂CO₃',nm:'炭酸',aq:'炭酸水',v:2,an:'CO3',s:0},
+ {id:'COOH2',f:'(COOH)₂',nm:'シュウ酸',aq:'シュウ酸水溶液',v:2,an:null,s:0}];
+const BASES=[
+ {id:'NaOH',f:'NaOH',nm:'水酸化ナトリウム',aq:'水酸化ナトリウム水溶液',v:1,cat:'Na',s:1},
+ {id:'KOH',f:'KOH',nm:'水酸化カリウム',aq:'水酸化カリウム水溶液',v:1,cat:'K',s:1},
+ {id:'CaOH2',f:'Ca(OH)₂',nm:'水酸化カルシウム',aq:'水酸化カルシウム水溶液',v:2,cat:'Ca',s:1},
+ {id:'BaOH2',f:'Ba(OH)₂',nm:'水酸化バリウム',aq:'水酸化バリウム水溶液',v:2,cat:'Ba',s:1},
+ {id:'NH3',f:'NH₃',nm:'アンモニア',aq:'アンモニア水',v:1,cat:'NH4',s:0,nh3:1},
+ {id:'CuOH2',f:'Cu(OH)₂',nm:'水酸化銅(Ⅱ)',v:2,cat:'Cu',s:0},
+ {id:'MgOH2',f:'Mg(OH)₂',nm:'水酸化マグネシウム',v:2,cat:'Mg',s:0}];
+const ACM={},BAM={};ACIDS.forEach(a=>ACM[a.id]=a);BASES.forEach(b=>BAM[b.id]=b);
+const coef=n=>n===1?'':String(n);
+const sizeCls=f=>f.length>=6?'lg':f.length>=4?'md':'';
+function neutral(A,B){const c=CM[B.cat],a=AM[A.an],[nc,na]=cnt(c,a);return{c,a,nc,na,salt:fml(c,a,nc,na),sname:a.pre+c.nm,ac:na,bc:nc,w:B.nh3?0:nc*B.v};}
+const eqText=(A,B,n)=>`${coef(n.ac)}${A.f} + ${coef(n.bc)}${B.f} → ${n.salt}${n.w?` + ${coef(n.w)}H₂O`:''}`;
+const NEQ=[];['HCl','HNO3','H2SO4','H3PO4','CH3COOH'].forEach(a=>['NaOH','KOH','CaOH2','BaOH2','NH3'].forEach(b=>{const A=ACM[a],B=BAM[b];NEQ.push({key:'q:'+a+'-'+b,A,B,n:neutral(A,B)});}));
+const SRC=('HCl-NaOH HCl-KOH HCl-CaOH2 HCl-MgOH2 HCl-CuOH2 HCl-NH3 HCl-BaOH2 HNO3-NaOH HNO3-KOH HNO3-CaOH2 HNO3-CuOH2 HNO3-NH3 '+
+ 'H2SO4-NaOH H2SO4-KOH H2SO4-CaOH2 H2SO4-BaOH2 H2SO4-CuOH2 H2SO4-MgOH2 H2SO4-NH3 H2CO3-NaOH H2CO3-KOH H2CO3-CaOH2 H2CO3-BaOH2 '+
+ 'CH3COOH-NaOH CH3COOH-KOH H3PO4-NaOH H3PO4-CaOH2').split(' ').map(x=>{const[a,b]=x.split('-'),A=ACM[a],B=BAM[b],n=neutral(A,B);return{key:'u:'+x,A,B,n,f:n.salt,name:n.sname};});
+const NAT=['酸性','中性','塩基性'];
+const SORTD=[
+ ...[['NaCl','塩化ナトリウム',0],['Na₂SO₄','硫酸ナトリウム',0],['KNO₃','硝酸カリウム',0],['CH₃COONa','酢酸ナトリウム',0],['NH₄Cl','塩化アンモニウム',0,'NH₄⁺ の H は酸の H ではないので、NH₄Cl は正塩。'],['CuSO₄','硫酸銅(Ⅱ)',0],['Na₂CO₃','炭酸ナトリウム',0],
+  ['NaHSO₄','硫酸水素ナトリウム',1],['NaHCO₃','炭酸水素ナトリウム',1],['KH₂PO₄','リン酸二水素カリウム',1],['Na₂HPO₄','リン酸水素二ナトリウム',1],
+  ['MgCl(OH)','塩化水酸化マグネシウム',2],['CuCl(OH)','塩化水酸化銅(Ⅱ)',2],['CaCl(OH)','塩化水酸化カルシウム',2]]
+  .map(([f,nm,c,w])=>({key:'o:c'+f,g:'cls',f,nm,c,why:w||['酸の H も塩基の OH も残っていないので正塩。','酸の H が残っているので酸性塩。','塩基の OH が残っているので塩基性塩。'][c]})),
+ ...[['NaCl','塩化ナトリウム',1,'HCl（強酸）','NaOH（強塩基）'],['KCl','塩化カリウム',1,'HCl（強酸）','KOH（強塩基）'],['KNO₃','硝酸カリウム',1,'HNO₃（強酸）','KOH（強塩基）'],
+  ['NaNO₃','硝酸ナトリウム',1,'HNO₃（強酸）','NaOH（強塩基）'],['Na₂SO₄','硫酸ナトリウム',1,'H₂SO₄（強酸）','NaOH（強塩基）'],['CaCl₂','塩化カルシウム',1,'HCl（強酸）','Ca(OH)₂（強塩基）'],
+  ['NH₄Cl','塩化アンモニウム',0,'HCl（強酸）','NH₃（弱塩基）'],['(NH₄)₂SO₄','硫酸アンモニウム',0,'H₂SO₄（強酸）','NH₃（弱塩基）'],['NH₄NO₃','硝酸アンモニウム',0,'HNO₃（強酸）','NH₃（弱塩基）'],
+  ['CuSO₄','硫酸銅(Ⅱ)',0,'H₂SO₄（強酸）','Cu(OH)₂（弱塩基）'],['CuCl₂','塩化銅(Ⅱ)',0,'HCl（強酸）','Cu(OH)₂（弱塩基）'],
+  ['CH₃COONa','酢酸ナトリウム',2,'CH₃COOH（弱酸）','NaOH（強塩基）'],['CH₃COOK','酢酸カリウム',2,'CH₃COOH（弱酸）','KOH（強塩基）'],
+  ['Na₂CO₃','炭酸ナトリウム',2,'H₂CO₃（弱酸）','NaOH（強塩基）'],['K₂CO₃','炭酸カリウム',2,'H₂CO₃（弱酸）','KOH（強塩基）']]
+  .map(([f,nm,c,a,b])=>({key:'o:n'+f,g:'nat',f,nm,c,why:`${a} と ${b} からできた正塩 → 水溶液は${NAT[c]}。`})),
+ {key:'o:nNaHSO₄',g:'nat',f:'NaHSO₄',nm:'硫酸水素ナトリウム',c:0,why:'酸性塩。HSO₄⁻ が電離して H⁺ を出すので、水溶液は酸性。'},
+ {key:'o:nNaHCO₃',g:'nat',f:'NaHCO₃',nm:'炭酸水素ナトリウム',c:2,why:'酸性塩だが、HCO₃⁻ が水と反応（加水分解）して OH⁻ を生じるので、水溶液は塩基性。'},
+ ...[['CO₂','二酸化炭素',0,'CO₂ + H₂O → H₂CO₃'],['NO₂','二酸化窒素',0,'水と反応して酸（HNO₃ など）を生じる。'],['SO₂','二酸化硫黄',0,'SO₂ + H₂O → H₂SO₃'],
+  ['SO₃','三酸化硫黄',0,'SO₃ + H₂O → H₂SO₄'],['P₄O₁₀','十酸化四リン',0,'P₄O₁₀ + 6H₂O → 4H₃PO₄'],
+  ['Na₂O','酸化ナトリウム',1,'Na₂O + H₂O → 2NaOH'],['CaO','酸化カルシウム',1,'CaO + H₂O → Ca(OH)₂'],['MgO','酸化マグネシウム',1,'酸と反応して塩をつくる（MgO + 2HCl → MgCl₂ + H₂O）。'],
+  ['K₂O','酸化カリウム',1,'K₂O + H₂O → 2KOH'],['BaO','酸化バリウム',1,'BaO + H₂O → Ba(OH)₂'],['CuO','酸化銅(Ⅱ)',1,'酸と反応して塩をつくる（CuO + H₂SO₄ → CuSO₄ + H₂O）。']]
+  .map(([f,nm,c,w])=>({key:'o:x'+f,g:'oxi',f,nm,c,why:(c?'金属元素の酸化物 → 塩基性酸化物。':'非金属元素の酸化物 → 酸性酸化物。')+w}))];
+// 滴定：[酸, 塩基, 0=強酸＋強塩基 1=弱酸＋強塩基 2=強酸＋弱塩基]
+const COMBOS=[['HCl','NaOH',0],['HNO₃','KOH',0],['H₂SO₄','NaOH',0],['CH₃COOH','NaOH',1],['(COOH)₂','NaOH',1],['CH₃COOH','KOH',1],['HCl','NH₃',2],['H₂SO₄','NH₃',2],['HNO₃','NH₃',2]];
+const TYPEN=['強酸＋強塩基','弱酸＋強塩基','強酸＋弱塩基'];
+const INDS=[{nm:'メチルオレンジ',r:'3.1〜4.4',a:'赤',b:'黄'},{nm:'メチルレッド',r:'4.2〜6.2',a:'赤',b:'黄'},{nm:'フェノールフタレイン',r:'8.0〜9.8',a:'無色',b:'赤'}];
+const TOOLS=[{nm:'ホールピペット',use:'一定体積の水溶液をとる',wash:0},{nm:'ビュレット',use:'滴定に要する水溶液の体積を知る',wash:0},{nm:'メスフラスコ',use:'一定濃度の水溶液を調製する',wash:1},{nm:'コニカルビーカー',use:'滴定する水溶液を入れる',wash:1}];
+const WASH=['使う水溶液で内側を洗う（共洗い）','蒸留水でぬれていてもよい'];
+const TITR=[...COMBOS.map((c,i)=>({key:'t:i'+i,k:'ind',c})),...COMBOS.map((c,i)=>({key:'t:e'+i,k:'eqp',c})),...INDS.map((x,i)=>({key:'t:r'+i,k:'rng',x})),
+ ...[0,2].flatMap(i=>[{key:'t:a'+i,k:'col',x:INDS[i],side:0},{key:'t:b'+i,k:'col',x:INDS[i],side:1}]),...[0,1,2,3].map(i=>({key:'t:v'+i,k:'curve',ty:i})),...TOOLS.map((x,i)=>({key:'t:w'+i,k:'wash',x}))];
+const ICON={
+ 'ホールピペット':'<svg viewBox="0 0 30 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 2v17M15 45v17"/><ellipse cx="15" cy="32" rx="7" ry="13"/><path d="M10 9h10"/></svg>',
+ 'ビュレット':'<svg viewBox="0 0 30 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="11" y="2" width="8" height="44" rx="2"/><path d="M11 12h4M11 22h4M11 32h4M5 50h20M15 46v16"/></svg>',
+ 'メスフラスコ':'<svg viewBox="0 0 30 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v28C6 33 3 39 3 46c0 9 5 15 12 15s12-6 12-15c0-7-3-13-9-16V2"/><path d="M10 14h10"/></svg>',
+ 'コニカルビーカー':'<svg viewBox="0 0 30 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 16h10l-1 6 9 36H2l9-36z"/><path d="M5 46h20"/></svg>'};
+const MSETS=[
+ {t:'器具と使い方を線で結べ。',pairs:TOOLS.map(x=>[x.nm,x.use]),icon:1},
+ {t:'器具と、使う前の扱い方を線で結べ。',pairs:TOOLS.map(x=>[x.nm,WASH[x.wash]]),bots:WASH,icon:1},
+ {t:'指示薬と変色域を線で結べ。',pairs:INDS.map(x=>[x.nm,`pH ${x.r}<br>${x.a}→${x.b}`])},
+ {t:'滴定の組み合わせと、使える指示薬を線で結べ。',pairs:COMBOS.map(c=>[`${c[0]} と ${c[1]}`,['どちらも使える','フェノールフタレイン','メチルオレンジ'][c[2]]]),bots:['フェノールフタレイン','メチルオレンジ','どちらも使える']},
+ {t:'塩と水溶液の性質を線で結べ。',pairs:SORTD.filter(x=>x.g==='nat').map(x=>[x.f,NAT[x.c]]),bots:NAT},
+ {t:'酸化物と、水と反応してできる物質を線で結べ。',pairs:[['CO₂','H₂CO₃'],['SO₃','H₂SO₄'],['SO₂','H₂SO₃'],['P₄O₁₀','H₃PO₄'],['CaO','Ca(OH)₂'],['Na₂O','NaOH'],['BaO','Ba(OH)₂'],['K₂O','KOH']]},
+ {t:'塩とその分類を線で結べ。',pairs:SORTD.filter(x=>x.g==='cls').map(x=>[x.f,['正塩','酸性塩','塩基性塩'][x.c]]),bots:['正塩','酸性塩','塩基性塩']},
+ {t:'滴定の組み合わせと、中和点の液性を線で結べ。',pairs:[['強酸＋強塩基','中性'],['弱酸＋強塩基','塩基性'],['強酸＋弱塩基','酸性']],bots:NAT}
+].map((x,i)=>({...x,key:'x:'+i}));
+const FILL=[
+ ['酸の H⁺ を他の陽イオンに置き換えた化合物を（＿）という。','塩',['酸化物','水和物','錯イオン']],
+ ['酸の H⁺ をすべて他の陽イオンに置き換えた塩を（＿）という。','正塩',['酸性塩','塩基性塩','複塩']],
+ ['酸の H⁺ の一部を他の陽イオンに置き換えた塩を（＿）という。','酸性塩',['正塩','塩基性塩','複塩']],
+ ['塩基の OH⁻ の一部を陰イオンで置き換えた化合物を（＿）という。','塩基性塩',['正塩','酸性塩','複塩']],
+ ['中和では、塩とともに（＿）を生じることが多い。','水',['酸素','水素','二酸化炭素']],
+ ['二酸化炭素 CO₂ や二酸化窒素 NO₂ は（＿）酸化物に分類される。','酸性',['塩基性','両性','中性']],
+ ['酸化ナトリウム Na₂O や酸化カルシウム CaO は（＿）酸化物に分類される。','塩基性',['酸性','両性','中性']],
+ ['非金属元素の酸化物の多くは、水と反応して（＿）を生じる。','酸',['塩基','塩','水素']],
+ ['金属元素の酸化物の多くは、水と反応して（＿）を生じる。','塩基',['酸','塩','酸素']],
+ ['塩化ナトリウム NaCl は強酸と強塩基からなる塩で、その水溶液は（＿）性を示す。','中',['酸','塩基']],
+ ['酢酸ナトリウム CH₃COONa は（＿）酸と強塩基からなる塩である。','弱',['強']],
+ ['酢酸ナトリウム CH₃COONa の水溶液は（＿）性を示す。','塩基',['酸','中']],
+ ['塩化アンモニウム NH₄Cl の水溶液は（＿）性を示す。','酸',['中','塩基']],
+ ['弱酸や弱塩基の塩が水と反応して、もとの弱酸や弱塩基を生じる反応を塩の（＿）という。','加水分解',['電離','中和','遊離']],
+ ['弱酸の塩に強酸を加えると、（＿）が遊離する。','弱酸',['強酸','弱塩基','強塩基']],
+ ['弱塩基の塩に強塩基を加えると、（＿）が遊離する。','弱塩基',['強塩基','弱酸','強酸']],
+ ['揮発性の酸の塩に不揮発性の酸を加えて加熱すると、（＿）の酸が遊離する。','揮発性',['不揮発性','強い','弱い']],
+ ['中和点では、酸の出す H⁺ の物質量と、塩基の出す（＿）の物質量が等しい。','OH⁻',['H⁺','Na⁺','Cl⁻']],
+ ['酸の価数 × 酸の物質量 ＝ 塩基の（＿）× 塩基の物質量','価数',['質量','体積','密度']],
+ ['中和滴定は、濃度が（＿）の酸（塩基）の水溶液を使って、濃度未知の塩基（酸）の水溶液の濃度を決める操作である。','既知',['未知','高め','低め']],
+ ['一定体積の水溶液を正確にはかりとる器具は（＿）である。','ホールピペット',['ビュレット','メスフラスコ','コニカルビーカー']],
+ ['滴定に要した水溶液の体積をはかる器具は（＿）である。','ビュレット',['ホールピペット','メスフラスコ','コニカルビーカー']],
+ ['一定濃度の水溶液を調製するときに使う器具は（＿）である。','メスフラスコ',['ホールピペット','ビュレット','コニカルビーカー']],
+ ['滴定する水溶液を入れる容器は（＿）（または三角フラスコ）である。','コニカルビーカー',['ホールピペット','ビュレット','メスフラスコ']],
+ ['器具の内側を、これから使う水溶液で洗うことを（＿）という。','共洗い',['空洗い','水洗い','乾燥']],
+ ['ビュレット・ホールピペット・コニカルビーカーのうち、純水で洗ったあとぬれたまま使ってよいのは（＿）である。','コニカルビーカー',['ビュレット','ホールピペット']],
+ ['ビュレットは滴定前にコックを開いて水溶液を流し出し、先端の（＿）を抜いておく。','気泡',['水滴','指示薬','沈殿']],
+ ['目盛りは、液面の（＿）の底を真横から読む。','メニスカス',['コック','気泡','ろ紙']],
+ ['中和点付近では pH が（＿）変化する。','急激に',['ゆっくり','ほとんど','一定に']],
+ ['指示薬の色が変化する pH の範囲を（＿）という。','変色域',['中和点','電離度','緩衝域']],
+ ['フェノールフタレインの変色域は pH（＿）である。','8.0〜9.8',['3.1〜4.4','4.2〜6.2']],
+ ['メチルオレンジの変色域は pH（＿）である。','3.1〜4.4',['8.0〜9.8','4.2〜6.2']],
+ ['強酸と弱塩基の中和滴定では、指示薬として（＿）を用いる。','メチルオレンジ',['フェノールフタレイン']],
+ ['弱酸と強塩基の中和滴定では、指示薬として（＿）を用いる。','フェノールフタレイン',['メチルオレンジ']],
+ ['弱酸と強塩基の中和点の水溶液は（＿）性である。','塩基',['酸','中']],
+ ['強酸と弱塩基の中和点の水溶液は（＿）性である。','酸',['塩基','中']],
+ ['分子中に酸素原子を含む酸を（＿）という。','オキソ酸',['強酸','弱酸','無機酸']],
+ ['同じ元素からなるオキソ酸では、酸素原子の数が多いほど（＿）酸である。','強い',['弱い','変わらない']],
+ ['CO₂ ＋ H₂O → （＿）','H₂CO₃',['HCO₃','H₂CO₂','CO₃']],
+ ['CaO ＋ H₂O → （＿）','Ca(OH)₂',['CaOH','CaH₂','CaO₂']],
+ ['NH₄Cl ＋ NaOH → NaCl ＋ H₂O ＋（＿）','NH₃',['HCl','N₂','H₂']],
+ ['CH₃COONa ＋ HCl → NaCl ＋（＿）','CH₃COOH',['H₂O','CO₂','CH₄']],
+ ['NaCl ＋ H₂SO₄ → NaHSO₄ ＋（＿）','HCl',['H₂','Cl₂','NaOH']]
+].map(([s0,a,d],i)=>({key:'f:'+i,s:s0,a,d}));
+const CALCT=['mol','co2','vol','conc'].map(x=>({key:'k:'+x}));
+const ITEM={};[...IONC,...MOLS,...AB,...BL,...NEQ,...SRC,...SORTD,...TITR,...MSETS,...FILL,...CALCT].forEach(x=>ITEM[x.key]=x);
 const FPOOL=[...IONC,...MOLS];
-const POOL={build_ion:IONC,build_mol:MOLS,n2f:FPOOL,f2n:FPOOL,ab:AB,st:AB.filter(x=>x.st==='s'||x.st==='w'),val:AB,bl:BL};
+const POOL={build_ion:IONC,build_mol:MOLS,n2f:FPOOL,f2n:FPOOL,ab:AB,st:AB.filter(x=>x.st==='s'||x.st==='w'),val:AB,bl:BL,neq:NEQ,src:SRC,sort:SORTD,titr:TITR,match:MSETS,fill:FILL};
 
 const MODES={
  build_ion:{t:'イオンで組み立て',d:'陽イオンと陰イオンをドラッグして、化学式を完成させる',ic:'<i class="c2">+</i><i class="a2">−</i>'},
  build_mol:{t:'原子で組み立て',d:'原子をドラッグして、分子の化学式をつくる',ic:'H₂O'},
  n2f:{t:'名前 → 化学式',d:'物質の名前を見て、正しい化学式を選ぶ',ic:'名→式'},
  f2n:{t:'化学式 → 名前',d:'化学式を見て、正しい名前を選ぶ',ic:'式→名'},
- mix:{t:'ミックス',d:'いろいろな問題がランダムに出る',ic:'MIX'},
+ mix:{t:'ぜんぶミックス',d:'すべての章の問題がランダムに出る',ic:'MIX'},
  ab:{t:'酸？ 塩基？',d:'化学式を見て、酸か塩基かを見分ける',ic:''},
  st:{t:'強い？ 弱い？',d:'強酸・弱酸・強塩基・弱塩基を見分ける',ic:'強弱'},
  val:{t:'何価？',d:'酸や塩基が何価かを答える',ic:'価'},
  bl:{t:'H⁺ の受け渡し',d:'反応式の中の物質が、H⁺ を渡す酸か、受け取る塩基かを答える',ic:'H⁺'},
+ neq:{t:'中和の反応式',d:'係数と塩を選んで、中和の化学反応式を完成させる',ic:'→'},
+ src:{t:'塩のもと',d:'塩を見て、もとの酸と塩基をドラッグで選ぶ',ic:'塩'},
+ sort:{t:'なかま分け',d:'正塩・酸性塩・塩基性塩、水溶液の性質、酸化物を見分ける',ic:'分'},
+ titr:{t:'中和滴定と指示薬',d:'指示薬の選び方、変色域、滴定曲線、器具の扱い',ic:'pH'},
+ match:{t:'線で結ぶ',d:'器具と使い方、指示薬と変色域などを線でつなぐ',ic:'結'},
+ fill:{t:'穴うめ',d:'教科書の文の（　）に入る語句を選ぶ',ic:'ア'},
+ calc:{t:'中和の計算',d:'物質量・体積・濃度を計算して数字で答える。メモ用紙つき',ic:'計'},
  weak:{t:'苦手復習',d:'まちがえた問題だけが出る。正解すると減っていく',ic:'復'}
 };
-const MIXM=['build_ion','build_mol','n2f','f2n','ab','st','val','bl'];
+const MIXM=['build_ion','build_mol','n2f','f2n','ab','st','val','bl','neq','src','sort','titr','match','fill','calc'];
 const STY={prac:'練習',ta:'タイムアタック',sv:'サバイバル'};
+// ---------- 解説（i ボタン） ----------
+const IN_ION=`<h4>化学式のつくり方</h4><ol><li>陽イオンを前、陰イオンを後ろに書く（酢酸イオンだけは前：CH₃COONa）。</li><li>＋の合計と−の合計が等しくなるように個数を決める。</li><li>個数はいちばん小さい整数の比にする。</li><li>多原子イオンが2個以上なら（　）でくくる。</li></ol>
+<div class="fbox">陽イオンの価数 × 個数 ＝ 陰イオンの価数 × 個数</div><p>例：Al³⁺ と SO₄²⁻ → 3 × 2 ＝ 2 × 3 → Al₂(SO₄)₃</p>
+<p>コツ：おたがいの価数を相手の個数にする（たすきがけ）。Ca²⁺ と O²⁻ のように Ca₂O₂ になったら約分して CaO。</p>
+<h4>よく出る多原子イオン</h4><p>NH₄⁺ アンモニウム、OH⁻ 水酸化物、NO₃⁻ 硝酸、HCO₃⁻ 炭酸水素、CH₃COO⁻ 酢酸、SO₄²⁻ 硫酸、CO₃²⁻ 炭酸、PO₄³⁻ リン酸</p>`;
+const IN_NAME=`<h4>名前のつけ方</h4><div class="fbox">陰イオンの名前 ＋ 陽イオンの名前</div><p>「〜化物イオン」は「〜化」、「〜酸イオン」は「〜酸」にして、陽イオンの「イオン」を取ってつなげる。</p>
+<table class="itab"><tr><td>Cl⁻ ＋ Na⁺</td><td>塩化ナトリウム NaCl</td></tr><tr><td>SO₄²⁻ ＋ Cu²⁺</td><td>硫酸銅(Ⅱ) CuSO₄</td></tr><tr><td>OH⁻ ＋ Ca²⁺</td><td>水酸化カルシウム Ca(OH)₂</td></tr><tr><td>O²⁻ ＋ Al³⁺</td><td>酸化アルミニウム Al₂O₃</td></tr></table>
+<p>価数が2種類ある元素は、Fe²⁺ → 鉄(Ⅱ)、Fe³⁺ → 鉄(Ⅲ) のように書き分ける。H⁺ との化合物は酸の名前になる（HCl 塩化水素、H₂SO₄ 硫酸、HNO₃ 硝酸）。</p>`;
+const INFO={
+ build_ion:IN_ION,
+ build_mol:`<h4>結合の手（原子価）</h4><table class="itab"><tr><th>H・F・Cl</th><td>1本</td></tr><tr><th>O・S</th><td>2本</td></tr><tr><th>N・P</th><td>3本</td></tr><tr><th>C</th><td>4本</td></tr></table>
+<p>手が余らないようにつなぐと、多くの分子の形になる。</p><p>H₂O：O（2本）に H が2個<br>NH₃：N（3本）に H が3個<br>CH₄：C（4本）に H が4個<br>CO₂：O＝C＝O（二重結合）</p>`,
+ n2f:IN_NAME+IN_ION, f2n:IN_NAME,
+ ab:`<h4>アレニウスの定義</h4><div class="fbox">酸：水に溶けて H⁺ を出す<br>塩基：水に溶けて OH⁻ を出す</div><h4>見分けるコツ</h4><ul><li>化学式が H で始まる → 酸（HCl、H₂SO₄、HNO₃）。酢酸 CH₃COOH は最後の H が H⁺ になる。</li><li>金属と OH がくっついている → 塩基（NaOH、Ca(OH)₂）。</li><li>NH₃ は OH を持たないが、水と反応して OH⁻ を生むので塩基。</li></ul>`,
+ st:`<h4>強い・弱い ＝ 電離のしやすさ</h4><p>水の中でほぼ全部が電離するものが「強」、一部しか電離しないものが「弱」。価数の大きさとは関係ない。</p>
+<table class="itab"><tr><th>強酸</th><td>HCl、HNO₃、H₂SO₄（HBr、HI）</td></tr><tr><th>弱酸</th><td>CH₃COOH、H₂CO₃、H₂S、(COOH)₂</td></tr><tr><th>強塩基</th><td>NaOH、KOH、Ca(OH)₂、Ba(OH)₂</td></tr><tr><th>弱塩基</th><td>NH₃、Mg(OH)₂、Cu(OH)₂、Al(OH)₃、Fe(OH)₃ など</td></tr></table>
+<p>覚え方：強酸は「塩酸・硝酸・硫酸」、強塩基は「アルカリ金属と Ca・Ba の水酸化物」。それ以外はだいたい弱い。リン酸 H₃PO₄ は中くらい。</p>`,
+ val:`<h4>価数</h4><div class="fbox">酸：1つが出せる H⁺ の数<br>塩基：1つが出せる OH⁻ の数（受け取れる H⁺ の数）</div>
+<table class="itab"><tr><th>1価</th><td>HCl、HNO₃、CH₃COOH ／ NaOH、KOH、NH₃</td></tr><tr><th>2価</th><td>H₂SO₄、H₂CO₃、H₂S、(COOH)₂ ／ Ca(OH)₂、Ba(OH)₂、Mg(OH)₂、Cu(OH)₂</td></tr><tr><th>3価</th><td>H₃PO₄ ／ Al(OH)₃、Fe(OH)₃</td></tr></table>
+<p>注意：CH₃COOH は H が4つあるが、H⁺ になるのは COOH の1つだけなので1価。</p>`,
+ bl:`<h4>ブレンステッド・ローリーの定義</h4><div class="fbox">酸：H⁺ を渡す（与える）<br>塩基：H⁺ を受け取る</div><h4>見分けるコツ</h4><p>反応の前後をくらべる。H が1個へった物質が酸、H が1個ふえた物質が塩基。</p>
+<p>例：NH₃ ＋ H₂O → NH₄⁺ ＋ OH⁻<br>H₂O → OH⁻（H がへった）→ 水が酸<br>NH₃ → NH₄⁺（H がふえた）→ NH₃ が塩基</p><p>水は相手しだいで、酸にも塩基にもなる。</p>`,
+ neq:`<h4>中和の化学反応式の書き方</h4><div class="fbox">酸 ＋ 塩基 → 塩 ＋ 水</div><ol><li>塩 ＝ 塩基の陽イオン ＋ 酸の陰イオン（＋と−をそろえる）</li><li>酸の H⁺ の総数 ＝ 塩基の OH⁻ の総数 になるように係数を決める</li><li>水 H₂O の係数 ＝ H⁺ の総数</li></ol>
+<p>例：2H₃PO₄ ＋ 3Ca(OH)₂ → Ca₃(PO₄)₂ ＋ 6H₂O<br>（H⁺：3×2＝6、OH⁻：2×3＝6、水も6）</p><h4>NH₃ のとき</h4><p>NH₃ は H⁺ を受け取って NH₄⁺ になるので、水はできない（H₂O の係数は0）。</p><p>例：H₂SO₄ ＋ 2NH₃ → (NH₄)₂SO₄</p>`,
+ src:`<h4>塩から、もとの酸・塩基を考える</h4><ol><li>塩を陽イオンと陰イオンに分ける</li><li>陰イオンに H⁺ をつける → もとの酸</li><li>陽イオンに OH⁻ をつける → もとの塩基（NH₄⁺ のときは NH₃）</li></ol>
+<table class="itab"><tr><td>CuSO₄</td><td>Cu²⁺ ＋ SO₄²⁻</td><td>H₂SO₄ と Cu(OH)₂</td></tr><tr><td>NH₄Cl</td><td>NH₄⁺ ＋ Cl⁻</td><td>HCl と NH₃</td></tr><tr><td>KNO₃</td><td>K⁺ ＋ NO₃⁻</td><td>HNO₃ と KOH</td></tr><tr><td>Na₂CO₃</td><td>2Na⁺ ＋ CO₃²⁻</td><td>H₂CO₃ と NaOH</td></tr></table>`,
+ sort:`<h4>塩の分類（化学式で決まる）</h4><table class="itab"><tr><th>正塩</th><td>酸の H も塩基の OH も残っていない<br>NaCl、Na₂SO₄、CH₃COONa、NH₄Cl</td></tr><tr><th>酸性塩</th><td>酸の H が残っている<br>NaHSO₄、NaHCO₃、KH₂PO₄</td></tr><tr><th>塩基性塩</th><td>塩基の OH が残っている<br>MgCl(OH)、CuCl(OH)</td></tr></table>
+<p>注意：NH₄⁺ の H は酸の H ではないので NH₄Cl は正塩。分類と水溶液の性質は別もの（NaHCO₃ は酸性塩だが水溶液は塩基性）。</p>
+<h4>正塩の水溶液の性質</h4><table class="itab"><tr><th>強酸＋強塩基</th><td>中性（NaCl、KNO₃、Na₂SO₄）</td></tr><tr><th>強酸＋弱塩基</th><td>酸性（NH₄Cl、CuSO₄）</td></tr><tr><th>弱酸＋強塩基</th><td>塩基性（CH₃COONa、Na₂CO₃）</td></tr></table>
+<p>「強いほうの性質が出る」と覚える。弱いほうのイオンが水と反応する（加水分解）ため。酸性塩は NaHSO₄ が酸性、NaHCO₃ が塩基性。</p>
+<h4>酸化物</h4><table class="itab"><tr><th>酸性酸化物</th><td>非金属元素の酸化物：CO₂、NO₂、SO₂、SO₃、P₄O₁₀<br>水と反応して酸、塩基と反応して塩</td></tr><tr><th>塩基性酸化物</th><td>金属元素の酸化物：Na₂O、CaO、MgO、CuO<br>水と反応して塩基、酸と反応して塩</td></tr></table>`,
+ titr:`<h4>中和滴定</h4><p>濃度がわかっている酸（塩基）の水溶液で、濃度がわからない塩基（酸）の水溶液の濃度を決める操作。</p>
+<table class="itab"><tr><th>器具</th><th>使い方</th><th>使う前</th></tr><tr><td>ホールピペット</td><td>一定体積の水溶液をとる</td><td>共洗い</td></tr><tr><td>ビュレット</td><td>滴下した体積を知る</td><td>共洗い</td></tr><tr><td>メスフラスコ</td><td>一定濃度の水溶液をつくる</td><td>ぬれていてよい</td></tr><tr><td>コニカルビーカー</td><td>滴定する水溶液を入れる</td><td>ぬれていてよい</td></tr></table>
+<p>共洗いする理由：水でぬれていると、はかりとる水溶液がうすまるから。メスフラスコとコニカルビーカーは、中の溶質の量が変わらないのでぬれていてよい。</p>
+<h4>指示薬と変色域</h4><table class="itab"><tr><td>メチルオレンジ</td><td>pH 3.1〜4.4（赤→黄）</td></tr><tr><td>メチルレッド</td><td>pH 4.2〜6.2（赤→黄）</td></tr><tr><td>フェノールフタレイン</td><td>pH 8.0〜9.8（無色→赤）</td></tr></table>
+<h4>指示薬の選び方</h4><table class="itab"><tr><th>強酸＋強塩基</th><td>中和点は中性 → どちらも使える</td></tr><tr><th>弱酸＋強塩基</th><td>中和点は塩基性 → フェノールフタレイン</td></tr><tr><th>強酸＋弱塩基</th><td>中和点は酸性 → メチルオレンジ</td></tr></table>
+<h4>滴定曲線の読み方</h4><ul><li>はじめの pH が約1なら強酸、約3なら弱酸</li><li>終わりの pH が約13なら強塩基、約11でゆるやかなら弱塩基</li><li>pH が上から下がる曲線は、塩基に酸を滴下している</li><li>pH が急に変わる部分に変色域が入る指示薬を使う</li></ul>`,
+ fill:`<h4>よく出る用語</h4><table class="itab"><tr><th>塩</th><td>酸の陰イオンと塩基の陽イオンからなる化合物</td></tr><tr><th>加水分解</th><td>弱酸・弱塩基の塩のイオンが水と反応し、もとの弱酸・弱塩基を生じること</td></tr>
+<tr><th>弱酸の遊離</th><td>弱酸の塩 ＋ 強酸 → 強酸の塩 ＋ 弱酸<br>CH₃COONa ＋ HCl → NaCl ＋ CH₃COOH</td></tr><tr><th>弱塩基の遊離</th><td>弱塩基の塩 ＋ 強塩基 → 強塩基の塩 ＋ 弱塩基<br>NH₄Cl ＋ NaOH → NaCl ＋ H₂O ＋ NH₃</td></tr>
+<tr><th>揮発性の酸の遊離</th><td>NaCl ＋ H₂SO₄ → NaHSO₄ ＋ HCl</td></tr><tr><th>共洗い</th><td>器具の内側を、これから使う水溶液で洗うこと</td></tr><tr><th>メニスカス</th><td>液面のへこんだ部分。目盛りは真横から、へこみの底を読む</td></tr>
+<tr><th>変色域</th><td>指示薬の色が変わる pH の範囲</td></tr><tr><th>オキソ酸</th><td>分子中に酸素原子を含む酸。同じ元素なら O が多いほど強い（HClO₄ ＞ HClO₃ ＞ HClO₂ ＞ HClO）</td></tr></table>`,
+ calc:`<h4>中和の量的関係</h4><div class="fbox">酸の価数 × 酸の物質量 ＝ 塩基の価数 × 塩基の物質量</div><p>（酸が出す H⁺ の物質量 ＝ 塩基が受け取る H⁺ の物質量）</p>
+<h4>水溶液どうしのとき</h4><div class="fbox">a × c × V ＝ a′ × c′ × V′</div><p>a, a′：価数　c, c′：モル濃度 [mol/L]　V, V′：体積<br>体積は両辺とも mL でそろえれば、L に直さなくてよい。</p>
+<h4>解き方</h4><ol><li>酸と塩基の価数を書き出す</li><li>わかっている数を式に入れる</li><li>わからないところを x にして解く</li></ol>
+<p>例：0.30 mol/L の硝酸水溶液 10 mL を 0.10 mol/L の NaOH 水溶液で中和<br>1 × 0.30 × 10 ＝ 1 × 0.10 × x → x ＝ 30 mL</p><p>CO₂ は水と反応して H₂CO₃ になるので、2価の酸として計算する。</p>
+<p>画面の右はしの「メモ」を左に引っぱると、計算用のメモ用紙が出せる。</p>`,
+ mix:`<p>すべての章の問題がまざって出る。遊んでいるときに i を押すと、いま出ている問題の解説が出る。</p>`,
+ weak:`<p>まちがえた問題だけが出る。正解するたびに苦手の回数がへり、0になるとリストから消える。遊んでいるときに i を押すと、いま出ている問題の解説が出る。</p>`
+};
+INFO.match=INFO.titr+`<h4>酸化物と水</h4><p>CO₂ → H₂CO₃、SO₂ → H₂SO₃、SO₃ → H₂SO₄、P₄O₁₀ → H₃PO₄<br>Na₂O → NaOH、K₂O → KOH、CaO → Ca(OH)₂、BaO → Ba(OH)₂</p>`+INFO.sort;
+
 
 // ---------- 保存（この端末のブラウザ） ----------
 const LS='chemmaster_v2';
@@ -478,13 +740,113 @@ const GEN={
    choices:[{h:'酸<small>H⁺ を渡す</small>',cls:'acid'},{h:'塩基<small>H⁺ を受け取る</small>',cls:'base'}],correct:isAcid?0:1,
    ansT:isAcid?'酸':'塩基',pT:`${R[0]} + ${R[1]} → ${P[0]} + ${P[1]} の ${R[tg]}`,
    ex:`${R[ai]} が ${R[1-ai]} に H⁺ を渡している → ${R[ai]} が酸、${R[1-ai]} が塩基。`};
+ },
+ neq(r,fk){
+  const it=fk?ITEM[fk]:pick(r,NEQ);const{A,B,n}=it;
+  const cand=[fml(n.c,n.a,1,1),fml(n.c,n.a,n.na,n.nc),fml(n.c,n.a,n.nc,n.na,true)];
+  const others=NEQ.filter(x=>x!==it&&(x.A===A||x.B===B)).map(x=>x.n.salt);
+  const opts=shuffle(r,[n.salt,...take3(r,n.salt,[[cand,2],[others,3]],NEQ.map(x=>x.n.salt))]).map((f,i)=>({id:'s'+i,f}));
+  return{t:'neq',key:'neq|'+it.key,it,A,B,n,opts,ansT:eqText(A,B,n),pT:`${A.f} と ${B.f} の中和`,
+   ex:`塩は ${ionL(n.c)} と ${ionL(n.a)} からできる → ${n.salt}<br>H⁺：${A.v} × ${n.ac} ＝ ${A.v*n.ac}、${B.nh3?'NH₃ が受け取る H⁺':'OH⁻'}：${B.v} × ${n.bc} ＝ ${B.v*n.bc}${B.nh3?'<br>NH₃ は H⁺ を受け取って NH₄⁺ になるので、水はできない。':''}<br><b>${eqText(A,B,n)}</b>`};
+ },
+ src(r,fk){
+  const it=fk?ITEM[fk]:pick(r,SRC);
+  const acids=shuffle(r,[it.A,...shuffle(r,ACIDS.filter(a=>a.an&&a!==it.A)).slice(0,3)]),bases=shuffle(r,[it.B,...shuffle(r,BASES.filter(b=>b!==it.B)).slice(0,3)]);
+  return{t:'src',key:'src|'+it.key,it,acids,bases,ansT:`${it.A.f} と ${it.B.f}`,pT:`${it.f}（${it.name}）のもと`,
+   ex:`${it.f} → ${ionL(it.n.c)} と ${ionL(it.n.a)}<br>陰イオンに H⁺ をつける → 酸 <b>${it.A.f}</b><br>${it.B.nh3?'NH₄⁺ から H⁺ を取る → 塩基 <b>NH₃</b>':`陽イオンに OH⁻ をつける → 塩基 <b>${it.B.f}</b>`}`};
+ },
+ sort(r,fk){
+  const it=fk?ITEM[fk]:pick(r,SORTD);
+  const L=it.g==='cls'?[['正塩',''],['酸性塩','acid'],['塩基性塩','base']]:it.g==='nat'?[['酸性','acid'],['中性',''],['塩基性','base']]:[['酸性酸化物','acid'],['塩基性酸化物','base']];
+  const lab=it.g==='cls'?'塩の分類':it.g==='nat'?'塩の水溶液の性質':'酸化物の分類';
+  const sub=it.g==='cls'?'正塩・酸性塩・塩基性塩 のどれ？':it.g==='nat'?'この塩の水溶液は何性？':'酸性酸化物・塩基性酸化物 のどちら？';
+  return{t:'ch',key:'sort|'+it.key,lab,big:it.f,nm:it.nm,sub,choices:L.map(([h,cls])=>({h,cls})),correct:it.c,ansT:L[it.c][0],pT:`${it.f}（${it.nm}）`,ex:it.why,sm:it.g!=='nat'?1:0};
+ },
+ titr(r,fk){
+  const it=fk?ITEM[fk]:pick(r,TITR);const k=it.k;let q;
+  if(k==='ind'){const[a,b,ty]=it.c,L=['フェノールフタレイン','メチルオレンジ','どちらも使える'],ci=ty===0?2:ty===1?0:1;
+   q={lab:'中和滴定の指示薬',txt:`${a} 水溶液を ${b} 水溶液で滴定するとき、指示薬として適切なものはどれか。`,choices:plain(L),correct:ci,ansT:L[ci],
+    ex:`${TYPEN[ty]}の中和点は${['中性','塩基性','酸性'][ty]}。`+['pH が大きく変わる範囲にどちらの変色域も入るので、どちらも使える。','塩基性側に変色域があるフェノールフタレインを使う。','酸性側に変色域があるメチルオレンジを使う。'][ty]};}
+  else if(k==='eqp'){const[a,b,ty]=it.c,ci=[1,2,0][ty];
+   q={lab:'中和点の液性',txt:`${a} と ${b} の中和点の水溶液は何性か。`,choices:plain(NAT),correct:ci,ansT:NAT[ci],ex:`${TYPEN[ty]} → 中和点は${NAT[ci]}。`+['','弱酸の陰イオンが水と反応して OH⁻ を生じるため。','弱塩基の陽イオンが水と反応して H₃O⁺ を生じるため。'][ty]};}
+  else if(k==='rng'){const L=INDS.map(x=>'pH '+x.r),ci=INDS.indexOf(it.x);
+   q={lab:'変色域',txt:`${it.x.nm} の変色域はどれか。`,choices:plain(L),correct:ci,ansT:L[ci],ex:INDS.map(x=>`${x.nm}：pH ${x.r}（${x.a}→${x.b}）`).join('<br>')};}
+  else if(k==='col'){const L=['赤','黄','無色'],ans=it.side?it.x.b:it.x.a;
+   q={lab:'指示薬の色',txt:`${it.x.nm} は${it.side?'塩基性側（変色域より pH が大きい側）':'酸性側（変色域より pH が小さい側）'}で何色か。`,choices:plain(L),correct:L.indexOf(ans),ansT:ans,ex:`${it.x.nm}：pH ${it.x.r} で ${it.x.a} → ${it.x.b} に変わる。`};}
+  else if(k==='curve'){const L=['強酸＋強塩基','弱酸＋強塩基','強酸＋弱塩基','強塩基に強酸を滴下'];
+   q={lab:'中和滴定曲線',svg:curveSVG(it.ty),txt:'この滴定曲線はどの組み合わせか。',choices:plain(L),correct:it.ty,ansT:L[it.ty],sm:1,
+    ex:['はじめ pH 約1、終わり pH 約13。中和点は中性で、pH が大きくジャンプする。','はじめ pH 約3（弱酸）。中和点は塩基性で、ジャンプは塩基性側。','終わりは pH 約11 でゆるやか（弱塩基）。中和点は酸性。','pH が高いところから下がっていく → 塩基に酸を加えている。'][it.ty]};}
+  else{const cw=it.x.wash===0,L=shuffle(r,[it.x.nm,...TOOLS.filter(x=>x.wash!==it.x.wash).map(x=>x.nm)]);
+   q={lab:'器具の扱い',txt:cw?'使う前に、使う水溶液で内側を洗う（共洗い）必要があるのはどれか。':'純水で洗ったあと、ぬれたまま使ってよいのはどれか。',choices:plain(L),correct:L.indexOf(it.x.nm),ansT:it.x.nm,sm:1,
+    ex:'ホールピペット・ビュレット → 共洗い（ぬれていると水溶液がうすまる）。メスフラスコ・コニカルビーカー → ぬれていてもよい（溶質の量は変わらない）。'};}
+  return{t:'ch',key:'titr|'+it.key,pT:q.txt,...q};
+ },
+ match(r,fk){
+  const it=fk?ITEM[fk]:pick(r,MSETS);
+  const ps=it.icon?it.pairs.slice():shuffle(r,it.pairs).slice(0,4);
+  const bots=it.bots?it.bots.slice():shuffle(r,ps.map(p=>p[1]));
+  return{t:'match',key:'match|'+it.key,lab:'線で結ぶ',txt:it.t,tops:ps.map(p=>p[0]),bots,ans:ps.map(p=>bots.indexOf(p[1])),icon:it.icon,noAns:1,ansT:'下の組み合わせ',pT:it.t,
+   ex:ps.map(p=>`${p[0]} → ${p[1].replace('<br>',' ')}`).join('<br>')};
+ },
+ fill(r,fk){
+  const it=fk?ITEM[fk]:pick(r,FILL);const opts=shuffle(r,[it.a,...it.d]);
+  return{t:'ch',key:'fill|'+it.key,lab:'次の文中の（　）に適当な語句を入れよ。',sent:it.s.replace('＿','<span class="blank">？</span>'),choices:plain(opts),correct:opts.indexOf(it.a),ansT:it.a,pT:it.s.replace('＿','　'),sm:1,
+   ex:it.s.replace('＿',`<b>${it.a}</b>`)};
+ },
+ calc(r,fk){
+  const ty=fk?fk.slice(2):pick(r,['mol','mol','vol','vol','conc','co2']);
+  const CA=['HCl','HNO3','H2SO4','CH3COOH','COOH2','H3PO4'].map(i=>ACM[i]),CB=['NaOH','KOH','CaOH2','BaOH2','NH3'].map(i=>BAM[i]);
+  const nice=(x,d)=>Math.abs(x*d-Math.round(x*d))<1e-6;
+  let txt='',ans=0,unit='mol',ex='';
+  for(let t=0;t<300&&!txt;t++){
+   if(ty==='mol'){
+    const A=pick(r,CA),B=pick(r,CB),giveA=r()<.5,n=pick(r,[0.1,0.2,0.25,0.3,0.5,1,1.5,2,3]),X=giveA?A:B,Y=giveA?B:A;
+    ans=n*X.v/Y.v;if(!nice(ans,1000))continue;
+    txt=`${n} mol の ${X.f} を中和するのに必要な ${Y.f} は何 mol か。`;unit='mol';
+    ex=`酸の価数 × 酸の物質量 ＝ 塩基の価数 × 塩基の物質量<br>${X.f} は${X.v}価、${Y.f} は${Y.v}価なので<br>${X.v} × ${n} ＝ ${Y.v} × x　→　x ＝ <b>${fN(ans)} mol</b>`;
+   }else if(ty==='co2'){
+    const B=pick(r,[BAM.BaOH2,BAM.CaOH2]),n=pick(r,[0.1,0.2,0.25,0.5,1,2]);ans=n;unit='mol';
+    txt=`${n} mol の CO₂ を反応させるのに必要な ${B.f} は何 mol か。`;
+    ex=`CO₂ ＋ ${B.f} → ${B.id==='BaOH2'?'BaCO₃':'CaCO₃'} ＋ H₂O<br>CO₂ は水と反応すると H₂CO₃（2価の酸）としてはたらくので<br>2 × ${n} ＝ 2 × x　→　x ＝ <b>${fN(ans)} mol</b>`;
+   }else if(ty==='vol'){
+    const af=r()<.75,X=af?pick(r,CA):pick(r,CB),Y=af?(r()<.7?BAM.NaOH:pick(r,CB.filter(b=>b.s))):pick(r,[ACM.HCl,ACM.H2SO4,ACM.HNO3]);
+    const c=pick(r,[0.05,0.1,0.15,0.2,0.25,0.3,0.5]),V=pick(r,[10,15,20,25,30,40,50]),c2=pick(r,[0.05,0.1,0.2,0.25]);
+    ans=X.v*c*V/(Y.v*c2);if(!nice(ans,100)||ans<2||ans>100)continue;unit='mL';
+    txt=`${fc(c)} mol/L の${X.aq} ${V} mL を ${fc(c2)} mol/L の${Y.aq}で中和するとき、必要な体積は何 mL か。`;
+    ex=`a × c × V ＝ a′ × c′ × V′ に代入する（体積は両辺とも mL でよい）。<br>${X.v} × ${fc(c)} × ${V} ＝ ${Y.v} × ${fc(c2)} × x　→　x ＝ <b>${fN(ans)} mL</b>`;
+   }else{
+    const X=pick(r,CA.filter(a=>a.id!=='H3PO4')),Y=r()<.7?BAM.NaOH:BAM.KOH;
+    const c=pick(r,[0.05,0.08,0.1,0.12,0.15,0.2,0.25]),V=pick(r,[10,20,25]),c2=pick(r,[0.1,0.2]);
+    const V2=X.v*c*V/(Y.v*c2);if(!nice(V2,100)||V2<3||V2>60)continue;ans=c;unit='mol/L';
+    txt=`濃度がわからない${X.aq} ${V} mL を ${fc(c2)} mol/L の${Y.aq}で滴定したところ、中和までに ${fN(V2)} mL を要した。${X.aq}のモル濃度は何 mol/L か。`;
+    ex=`a × c × V ＝ a′ × c′ × V′ より<br>${X.v} × x × ${V} ＝ ${Y.v} × ${fc(c2)} × ${fN(V2)}　→　x ＝ <b>${fN(ans)} mol/L</b>`;
+   }
+  }
+  if(!txt){ans=1;unit='mol';txt='1 mol の HCl を中和するのに必要な NaOH は何 mol か。';ex='1 × 1 ＝ 1 × x　→　x ＝ <b>1 mol</b>';}
+  return{t:'num',key:'calc|k:'+ty,lab:'次の問いに答えよ。',txt,ans,unit,ansT:fN(ans)+' '+unit,pT:txt,ex};
  }
 };
+const fN=x=>String(+(+x).toFixed(4));
+const fc=c=>{const t=c.toFixed(2);return Math.abs(+t-c)<1e-9?t:String(+c.toFixed(3));};
+function curveSVG(ty){
+ const W=320,H=212,x0=40,x1=305,y0=188,y1=12,X=x=>x0+(x1-x0)*x,Y=p=>y0-(y0-y1)*p/14,sig=z=>1/(1+Math.exp(-z));
+ const f=x=>{if(ty===0)return 7+6*Math.tanh((x-.5)*28);if(ty===3)return 7-6*Math.tanh((x-.5)*28);const w=sig((x-.5)*70);
+  if(ty===1){const pre=2.9+3.4*Math.pow(Math.min(x,.5)/.5,.55),post=11+1.6*(1-Math.exp(-Math.max(0,x-.5)*12));return pre*(1-w)+post*w;}
+  const pre=1+.9*Math.pow(Math.min(x,.5)/.5,2),post=9.2+1.1*(1-Math.exp(-Math.max(0,x-.5)*12));return pre*(1-w)+post*w;};
+ let d='';for(let i=0;i<=120;i++){const x=i/120;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);}
+ const band=(a,b,c,l)=>`<rect x="${x0}" y="${Y(b)}" width="${x1-x0}" height="${Y(a)-Y(b)}" fill="${c}" opacity=".3"/><text x="${x0+6}" y="${Y(b)+12}" font-size="11" fill="${c}">${l}</text>`;
+ const t=(x,y,s,a)=>`<text x="${x}" y="${y}" font-size="12" fill="#a3b2d9" text-anchor="${a||'end'}">${s}</text>`;
+ return`<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="中和滴定曲線">${band(8,9.8,'#f783ac','フェノールフタレイン')}${band(3.1,4.4,'#ffa94d','メチルオレンジ')}
+ <line x1="${x0}" y1="${Y(7)}" x2="${x1}" y2="${Y(7)}" stroke="#a3b2d9" stroke-dasharray="4 4"/><path d="M${x0} ${y1}V${y0}H${x1}" fill="none" stroke="#a3b2d9" stroke-width="2"/>
+ ${t(x0-6,Y(7)+4,'7')}${t(x0-6,Y(0)+4,'0')}${t(x0-6,Y(14)+4,'14')}${t(x0-6,Y(10.5),'pH')}${t(x1,y0+18,(ty===3?'酸':'塩基')+'の滴下量 →')}
+ <path d="${d}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(.5)}" cy="${Y(f(.5))}" r="5" fill="#ffc83d"/></svg>`;
+}
+
 function gen(mode,r){
  let m=mode,fk;
  if(m==='mix')m=pick(r,MIXM);
  if(m==='weak'){const k=pick(r,G.wl);[m,fk]=k.split('|');}
- return GEN[m](r,fk);
+ const q=GEN[m](r,fk);q.m=m;return q;
 }
 
 // ---------- 進行 ----------
@@ -492,7 +854,7 @@ let G=null,T=null;
 const S={screen:'home'};
 function toast(msg){toastEl.textContent=msg;toastEl.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.hidden=true,1700);}
 function hideFb(){fb.className='fb';}
-function stopGame(){if(G&&!G.done){G.done=true;clearTimeout(G.nt);}clearInterval(T);ov.hidden=true;hideFb();}
+function stopGame(){if(G&&!G.done){G.done=true;clearTimeout(G.nt);}if(G&&G.ro){G.ro.disconnect();G.ro=null;}clearInterval(T);ov.hidden=true;hideFb();memo.hidden=true;}
 
 function openStyles(m){
  if(m==='weak'&&!weakList().length){toast('まちがえた問題はまだありません');return;}
@@ -512,8 +874,9 @@ function startGame(mode,style){
  G={mode,style,wl,seed:Math.floor(Math.random()*1e9),qi:0,score:0,combo:0,maxc:0,ok:0,miss:0,life:3,xp:0,wrong:[],lastKey:'',lock:true,
   tStart:now+delay,tEnd:now+delay+60000,started:false,done:false,nt:0};
  S.screen='play';window.scrollTo(0,0);
- app.innerHTML=`<div class="play"><header class="pbar"><button class="x" data-act="quit" aria-label="やめる">✕</button><div class="prog ${style==='ta'?'time':''}"><i id="pg"></i></div>
+ app.innerHTML=`<div class="play"><header class="pbar"><button class="x" data-act="quit" aria-label="やめる">✕</button><button class="x ib2 ${info.hidden?'':'on'}" id="ibp" data-act="info" aria-label="解説を見る">i</button><div class="prog ${style==='ta'?'time':''}"><i id="pg"></i></div>
  <div class="pinfo"><span id="life"></span><span id="cb" class="combo"></span><span class="sc" id="sc">0</span></div></header><div id="stage" class="stage"></div></div>`;
+ mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,mcv.width,mcv.height);setMW(0);
  T=setInterval(tick,200);tick();
 }
 function tick(){
@@ -545,8 +908,9 @@ function nextQ(){
  let q,k=0;
  do{q=gen(G.mode,mkRng((G.seed+G.qi*7919+k*104729)>>>0));k++;}while(q.key===G.lastKey&&k<6);
  G.lastKey=q.key;G.q=q;G.qi++;G.lock=false;G.endNext=false;
- G.sel={c:null,a:null,nc:1,na:1,m:{}};
+ G.sel={c:null,a:null,nc:1,na:1,m:{},ca:1,cb:1,cw:1,salt:null,acid:null,base:null,link:q.tops?q.tops.map(()=>-1):[],pick:null,res:false,num:''};
  renderStage();updBar();
+ if(!info.hidden)openInfo(q.m);
  window.scrollTo(0,0);
 }
 
@@ -558,9 +922,81 @@ const atomStyle=a=>`style="--bc:${a.bc};--hi:${a.hi};--sd:${a.sd};color:${a.fg}"
 function renderStage(){
  const st=$('#stage');if(!st)return;
  const q=G.q;
+ if(G.ro){G.ro.disconnect();G.ro=null;}
  if(q.t==='ion'){st.className='stage build';st.innerHTML=stIon();}
  else if(q.t==='mol'){st.className='stage build';st.innerHTML=stMol();}
+ else if(q.t==='neq'){st.className='stage build';st.innerHTML=stNeq();}
+ else if(q.t==='src'){st.className='stage build';st.innerHTML=stSrc();}
+ else if(q.t==='match'){st.className='stage mtc';st.innerHTML=stMatch();drawLines();if(window.ResizeObserver){G.ro=new ResizeObserver(()=>drawLines());G.ro.observe($('#mt'));}}
+ else if(q.t==='num'){st.className='stage num';st.innerHTML=stNum();}
  else{st.className='stage choice';st.innerHTML=stChoice();}
+ const showMemo=q.t==='num'&&!G.done;
+ if(memo.hidden===showMemo){memo.hidden=!showMemo;if(showMemo)sizeMemo();}
+}
+function stNeq(){
+ const q=G.q,s=G.sel,pr=G.style==='prac',n=q.n;
+ const salt=s.salt?q.opts.find(o=>o.id===s.salt):null;
+ const co=(k,f)=>`<div class="term"><div class="vstep"><button data-act="co" data-k="${k}" data-d="1" aria-label="係数をふやす">＋</button><output>${s[k]}</output><button data-act="co" data-k="${k}" data-d="-1" aria-label="係数をへらす">−</button></div><b class="${k==='cw'&&s.cw===0?'off':''}">${f}</b></div>`;
+ const pv=`${coef(s.ca)}${q.A.f} + ${coef(s.cb)}${q.B.f} → ${salt?salt.f:'？'}${s.cw?` + ${coef(s.cw)}H₂O`:''}`;
+ return`<div class="left"><div class="qcard" id="qc"><div class="lab">次の酸と塩基の中和を化学反応式で表せ。</div><div class="big">${q.A.f} と ${q.B.f}</div>${pr?`<div class="nm">${q.A.nm} と ${q.B.nm}</div>`:''}</div>
+ <div class="eqb">${co('ca',q.A.f)}<span class="op">+</span>${co('cb',q.B.f)}<span class="op">→</span>
+  <div class="zone sz ${salt?'full':''}" data-zone="salt">${salt?`<div class="tile piece ts ${sizeCls(salt.f)}" data-drag="salt" data-id="${salt.id}" data-from="slot"><b>${salt.f}</b></div>`:'<div class="ph">塩を<br>ドラッグ</div>'}</div>
+  <span class="op">+</span>${co('cw','H₂O')}</div>
+ <div class="frow"><div class="fml eqp">${pv}</div><button class="go" data-act="submit" ${salt?'':'disabled'}>けってい</button></div>
+ ${pr?'<div class="bal">H⁺ の数 ＝ OH⁻ の数 になるように係数を合わせよう（水ができないときは H₂O を0にする）</div>':''}</div>
+ <div class="tray mt"><div><h4>塩の候補</h4><div class="vg wide">${q.opts.map(o=>`<button class="tile ts ${sizeCls(o.f)} ${s.salt===o.id?'used':''}" data-drag="salt" data-id="${o.id}"><b>${o.f}</b></button>`).join('')}</div></div></div>`;
+}
+function stSrc(){
+ const q=G.q,s=G.sel,pr=G.style==='prac';
+ const A=s.acid?ACM[s.acid]:null,B=s.base?BAM[s.base]:null;
+ const z=(k,x,lbl)=>`<div class="zone ${x?'full':''}" data-zone="${k}"><span class="lbl">${lbl}</span>${x?`<div class="tile piece ${k==='acid'?'tA':'tB'} ${sizeCls(x.f)}" data-drag="${k}" data-id="${x.id}" data-from="slot"><b>${x.f}</b>${pr?`<small>${x.nm}</small>`:''}</div>`:`<div class="ph">${lbl}を<br>ここへドラッグ</div>`}</div>`;
+ const tile=(x,k)=>`<button class="tile ${k==='acid'?'tA':'tB'} ${sizeCls(x.f)} ${(k==='acid'?s.acid:s.base)===x.id?'used':''}" data-drag="${k}" data-id="${x.id}"><b>${x.f}</b>${pr?`<small>${x.nm}</small>`:''}</button>`;
+ return`<div class="left"><div class="qcard" id="qc"><div class="lab">次の塩が中和で生じたものとして、もとの酸・塩基を選べ。</div><div class="big">${q.it.f}</div>${pr?`<div class="nm">${q.it.name}</div>`:''}</div>
+ <div class="src2">${z('acid',A,'酸')}${z('base',B,'塩基')}</div>
+ <div class="frow"><div class="fml eqp ${A&&B?'':'ph'}">${A&&B?`${A.f} ＋ ${B.f}`:'？ ＋ ？'}</div><button class="go" data-act="submit" ${A&&B?'':'disabled'}>けってい</button></div></div>
+ <div class="tray"><div><h4>酸</h4><div class="vg">${q.acids.map(x=>tile(x,'acid')).join('')}</div></div><div><h4>塩基</h4><div class="vg">${q.bases.map(x=>tile(x,'base')).join('')}</div></div></div>`;
+}
+const LC=['#ff7a1a','#2fd08a','#4dabf7','#ffc83d','#f783ac'];
+function stMatch(){
+ const q=G.q,s=G.sel;
+ return`<div class="qcard" id="qc"><div class="lab">${q.lab}</div><div class="qtxt" style="text-align:center">${q.txt}</div></div>
+ <div class="match" id="mt"><svg class="mlines" id="ml" aria-hidden="true"></svg>
+  <div class="mrow top">${q.tops.map((t,i)=>`<div class="mc" data-mt="t" data-i="${i}">${q.icon&&ICON[t]?ICON[t]:''}<span>${t}</span><i class="dot" style="background:${LC[i]}"></i></div>`).join('')}</div>
+  <div class="mrow bot">${q.bots.map((t,i)=>`<div class="mc" data-mt="b" data-i="${i}"><i class="dot"></i><span>${t}</span></div>`).join('')}</div></div>
+ <div class="mhelp">上のカードから下のカードへなぞって線をつなごう（タップ→タップでもつなげる）</div>
+ <div class="act2"><button class="go" data-act="submit" ${s.link.every(x=>x>=0)?'':'disabled'}>けってい</button></div>`;
+}
+function drawLines(tmp){
+ const mt=$('#mt'),svg=$('#ml');if(!mt||!svg||!G||!G.q||G.q.t!=='match')return;
+ const R0=mt.getBoundingClientRect(),q=G.q,s=G.sel;
+ const tops=[...mt.querySelectorAll('[data-mt=t]')],bots=[...mt.querySelectorAll('[data-mt=b]')];
+ const pt=(el,top)=>{const r=el.getBoundingClientRect();return[r.left+r.width/2-R0.left,(top?r.bottom:r.top)-R0.top];};
+ const line=(a,b,col,dash,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w||5}" stroke-linecap="round"${dash?' stroke-dasharray="8 8"':''}/>`;
+ let h='';
+ s.link.forEach((bi,ti)=>{if(bi<0)return;h+=line(pt(tops[ti],1),pt(bots[bi],0),s.res?(bi===q.ans[ti]?'#2fd08a':'#ff4d5e'):LC[ti]);});
+ if(s.res)q.ans.forEach((bi,ti)=>{if(s.link[ti]!==bi)h+=line(pt(tops[ti],1),pt(bots[bi],0),'#2fd08a',1,3);});
+ if(tmp)h+=line(tmp.a,tmp.b,tmp.c,1,4);
+ svg.innerHTML=h;
+ tops.forEach((el,i)=>el.classList.toggle('pk',!!s.pick&&s.pick.r==='t'&&s.pick.i===i));
+ bots.forEach((el,i)=>el.classList.toggle('pk',!!s.pick&&s.pick.r==='b'&&s.pick.i===i));
+ const go=$('#stage [data-act=submit]');if(go&&!G.lock)go.disabled=!s.link.every(x=>x>=0);
+}
+function stNum(){
+ const q=G.q,v=G.sel.num;
+ const k=x=>`<button data-act="key" data-k="${x}">${x}</button>`;
+ return`<div class="qcard" id="qc"><div class="lab">${q.lab}</div><div class="qtxt">${q.txt}</div></div>
+ <div class="ansbox" id="ansb"><span class="v ${v?'':'ph'}">${v||'？'}</span><span class="u">${q.unit}</span></div>
+ <div class="keys">${k(7)}${k(8)}${k(9)}<button class="bk" data-act="key" data-k="bs" aria-label="1文字けす">けす</button>${k(4)}${k(5)}${k(6)}<button class="go" data-act="submit" ${v?'':'disabled'}>けってい</button>${k(1)}${k(2)}${k(3)}<button data-act="key" data-k="0" style="grid-column:span 2">0</button>${k('.')}</div>`;
+}
+function numKey(x){
+ if(!G||G.lock||G.q.t!=='num')return;
+ let v=G.sel.num;
+ if(x==='bs')v=v.slice(0,-1);
+ else if(x==='.'){if(!v.includes('.'))v=(v||'0')+'.';}
+ else if(v.length<8)v=(v==='0'?'':v)+x;
+ G.sel.num=v;sPut();
+ const b=$('#ansb');if(b)b.querySelector('.v').outerHTML=`<span class="v ${v?'':'ph'}">${v||'？'}</span>`;
+ const go=$('#stage [data-act=submit]');if(go)go.disabled=!v||v==='.';
 }
 function stIon(){
  const q=G.q,s=G.sel,pr=G.style==='prac';
@@ -599,10 +1035,12 @@ function stMol(){
 }
 function stChoice(){
  const q=G.q,pr=G.style==='prac';
- const head=q.bl
+ const head=q.sent?`<div class="lab">${q.lab}</div><div class="sent">${q.sent}</div>`
+  :q.txt?`<div class="lab">${q.lab}</div>${q.svg||''}<div class="qtxt">${q.txt}</div>`
+  :q.bl
   ?`<div class="lab">ブレンステッド・ローリーの定義</div><div class="eq"><div class="row"><span class="sp ${q.tg===0?'tgt':''}" data-sp="0">${q.R[0]}</span><span class="op">+</span><span class="sp ${q.tg===1?'tgt':''}" data-sp="1">${q.R[1]}</span></div><div class="pr">→ ${q.P[0]} + ${q.P[1]}</div></div>
     <div class="qtext">この <span>${q.R[q.tg]}</span> は<br>酸？ 塩基？</div>`
-  :`<div class="lab">${q.lab}</div><div class="big">${q.big}</div>${q.nm&&pr?`<div class="nm">${q.nm}</div>`:''}`;
+  :`<div class="lab">${q.lab}</div><div class="big">${q.big}</div>${q.nm&&pr?`<div class="nm">${q.nm}</div>`:''}${q.sub?`<div class="qsub">${q.sub}</div>`:''}`;
  return`<div class="qcard" id="qc">${head}</div><div class="answers n${q.choices.length}">${q.choices.map((c,i)=>`<button class="ans ${c.cls||''} ${q.sm?'sm':''}" data-act="ans" data-i="${i}"><span class="k">${i+1}</span>${c.h}</button>`).join('')}</div>`;
 }
 
@@ -626,6 +1064,22 @@ function submit(){
   const same=ks.length===nk.length&&nk.every(k=>s.m[k]);
   const ok=same&&nk.every(k=>s.m[k]===nd[k]);
   answer(ok,ok?'':same?'原子の種類は合ってる！ 数を見直そう。':'原子の種類がちがうよ。');
+ }else if(q.t==='neq'){
+  const salt=s.salt?q.opts.find(o=>o.id===s.salt):null;if(!salt)return;
+  const n=q.n,sOk=salt.f===n.salt,cOk=s.ca===n.ac&&s.cb===n.bc&&s.cw===n.w;
+  answer(sOk&&cOk,sOk&&cOk?'':`あなたの答え：${coef(s.ca)}${q.A.f} + ${coef(s.cb)}${q.B.f} → ${salt.f}${s.cw?` + ${coef(s.cw)}H₂O`:''}。`+(!sOk?'塩の化学式がちがうよ。':'係数を見直そう。'));
+ }else if(q.t==='src'){
+  if(!s.acid||!s.base)return;
+  const aOk=s.acid===q.it.A.id,bOk=s.base===q.it.B.id;
+  answer(aOk&&bOk,aOk&&bOk?'':!aOk&&!bOk?'酸も塩基もちがうよ。':!aOk?'塩基は合ってる！ 酸を見直そう。':'酸は合ってる！ 塩基を見直そう。');
+ }else if(q.t==='match'){
+  if(!s.link.every(x=>x>=0))return;
+  const k=s.link.filter((b,i)=>b===q.ans[i]).length;s.res=true;s.pick=null;drawLines();
+  answer(k===s.link.length,k===s.link.length?'':`${s.link.length}本中 ${k}本が正解。緑の点線が正しい組み合わせ。`);
+ }else if(q.t==='num'){
+  const v=s.num;if(!v||v==='.')return;
+  const x=parseFloat(v),ok=Math.abs(x-q.ans)<=Math.max(1e-9,Math.abs(q.ans)*0.005);
+  answer(ok,ok?'':`あなたの答え：${v} ${q.unit}`);
  }
 }
 function answer(ok,hint='',idx=null){
@@ -645,7 +1099,7 @@ function answer(ok,hint='',idx=null){
  }
  save();
  if(idx!==null)$('#stage').querySelectorAll('[data-act=ans]').forEach((b,i)=>{b.disabled=true;b.classList.add(i===q.correct?'ok':i===idx?'ng':'dim');});
- $('#stage').querySelectorAll('[data-act=submit],[data-act=cnt],[data-act=acnt]').forEach(b=>b.disabled=true);
+ $('#stage').querySelectorAll('[data-act=submit],[data-act=cnt],[data-act=acnt],[data-act=co],[data-act=key]').forEach(b=>b.disabled=true);
  const qc=$('#qc');if(qc)qc.classList.add(ok?'ok':'ng');
  if(ok){sOk();popScore('+'+gain);}else{sNg();try{navigator.vibrate&&navigator.vibrate(120);}catch(e){}}
  if(q.bl)hop();
@@ -653,7 +1107,7 @@ function answer(ok,hint='',idx=null){
  updBar();
  if(pr||!ok){
   fb.className='fb '+(ok?'ok':'ng');
-  fb.innerHTML=`<div class="in"><h4>${ok?'せいかい！':'ざんねん…'}</h4>${ok?'':`<div class="ca">正解は <b>${esc(q.ansT)}</b></div>`}${hint?`<div>${esc(hint)}</div>`:''}<div class="ex">${q.ex}</div>
+  fb.innerHTML=`<div class="in"><h4>${ok?'せいかい！':'ざんねん…'}</h4>${ok||q.noAns?'':`<div class="ca">正解は <b>${esc(q.ansT)}</b></div>`}${hint?`<div>${esc(hint)}</div>`:''}<div class="fex">${q.ex}</div>
    <button class="nx" data-act="next">${G.endNext?'結果を見る':'つぎへ'}</button></div>`;
   requestAnimationFrame(()=>fb.classList.add('show'));
   fb.querySelector('.nx').focus({preventScroll:true});
@@ -679,7 +1133,7 @@ function hop(){
 }
 function finish(){
  if(!G||G.done)return;
- G.done=true;clearInterval(T);clearTimeout(G.nt);ov.hidden=true;hideFb();
+ G.done=true;clearInterval(T);clearTimeout(G.nt);ov.hidden=true;hideFb();memo.hidden=true;if(G.ro){G.ro.disconnect();G.ro=null;}
  const before=lvInfo(D.xp);D.xp+=G.xp;const after=lvInfo(D.xp);
  const k=G.mode+'_'+G.style;let rec=false;
  if(G.score>0&&(D.best[k]??-1)<G.score){D.best[k]=G.score;rec=true;}
@@ -711,21 +1165,23 @@ function renderHome(){
   const ms=mastery(m),wn=m==='weak'?weakList().length:0;
   const icon=m==='ab'?'':MODES[m].ic;
   const bar=ms?`<span class="mbar"><span class="tr"><i style="width:${ms.p}%"></i></span>覚えた ${ms.n}/${ms.t}</span>`:m==='weak'?`<span class="mbar">苦手 ${wn}問</span>`:'';
-  return`<button class="mcard" data-act="mode" data-m="${m}"><span class="ic ${m}">${icon}</span><b>${MODES[m].t}</b><small>${MODES[m].d}</small>${bar}</button>`;
+  const bar2=bar||(m==='calc'&&D.best.calc_ta!=null?`<span class="mbar">TA ベスト ${D.best.calc_ta}</span>`:'');
+  return`<div class="mwrap"><button class="mcard" data-act="mode" data-m="${m}"><span class="ic ${m}">${icon}</span><b>${MODES[m].t}</b><small>${MODES[m].d}</small>${bar2}</button><button class="ibtn" data-act="info" data-m="${m}" aria-label="${MODES[m].t} の解説">i</button></div>`;
  };
  app.innerHTML=`<div class="home">
  <header class="hbar"><div class="logo"><span class="mk">H⁺</span>化学式マスター</div><button class="snd" data-act="snd">${D.sound?'音 オン':'音 オフ'}</button></header>
  <section class="player"><div class="lvb"><small>Lv</small><b>${L.lv}</b></div><div><div class="ttl">${title(L.lv)}</div>
   <div class="xpb"><i style="width:${L.rem/L.need*100}%"></i></div><div class="xpt">次のレベルまで ${L.need-L.rem} XP</div>
   <div class="chips"><span>連続 <b>${st}</b> 日</span><span>今日の正解 <b>${td}</b></span></div></div></section>
- <section class="sec"><h3>化学式をおぼえる</h3><div class="cards">${['build_ion','build_mol','n2f','f2n','mix'].map(card).join('')}</div></section>
- <section class="sec"><h3>酸と塩基</h3><div class="cards">${['ab','st','val','bl'].map(card).join('')}</div></section>
- <section class="sec"><h3>ふりかえり</h3><div class="cards">${card('weak')}
+ <section class="sec"><h3>第1章 化学式</h3><div class="cards">${['build_ion','build_mol','n2f','f2n'].map(card).join('')}</div></section>
+ <section class="sec"><h3>第2章 酸と塩基</h3><div class="cards">${['ab','st','val','bl'].map(card).join('')}</div></section>
+ <section class="sec"><h3>第3章 中和と塩</h3><div class="cards">${['neq','src','sort','titr','match','fill','calc'].map(card).join('')}</div></section>
+ <section class="sec"><h3>ふりかえり<small>右上の i で解説が見られます</small></h3><div class="cards">${card('mix')}${card('weak')}
   <button class="mcard" data-act="study" data-tab="ion"><span class="ic stu">表</span><b>覚える（一覧表）</b><small>イオン・分子・酸と塩基を、価数ごとに並べた表</small></button></div></section></div>`;
 }
 function renderStudy(tab){
  stopGame();S.screen='study';window.scrollTo(0,0);
- const tabs=[['ion','イオン'],['mol','原子と分子'],['ab','酸と塩基']].map(([k,t])=>`<button class="chip ${tab===k?'on':''}" data-act="study" data-tab="${k}">${t}</button>`).join('');
+ const tabs=[['ion','イオン'],['mol','原子と分子'],['ab','酸と塩基'],['neu','中和と塩']].map(([k,t])=>`<button class="chip ${tab===k?'on':''}" data-act="study" data-tab="${k}">${t}</button>`).join('');
  let body='';
  if(tab==='ion'){
   const stile=x=>`<button class="tile ${vc(x)}" data-act="reveal"><b>${ionL(x)}</b><small>${ionN(x)}</small></button>`;
@@ -742,6 +1198,8 @@ function renderStudy(tab){
   body=`<div class="rules"><b>結合の手</b>：原子ごとに、ほかの原子とつながる「手」の数が決まっています。H は1本、O は2本、N は3本、C は4本。たとえば H₂O は、O の2本の手に H が1個ずつつながっています。</div>
   <div class="tray mt" style="margin-top:12px"><div class="vg">${ATOMS.map(a=>`<div class="tile atom" ${atomStyle(a)}><b>${a.s}</b><small>${a.nm}・手${a.h}本</small></div>`).join('')}</div></div>
   <table class="mt2">${MOLS.map(m=>`<tr><td><b>${m.f}</b></td><td>${m.name}</td></tr>`).join('')}</table>`;
+ }else if(tab==='neu'){
+  body=`<div class="rules ibd" style="padding:6px 18px 16px">${INFO.neq}${INFO.src}${INFO.sort}${INFO.titr}${INFO.calc.replace(/<p>画面の右はし.*?<\/p>/,'')}${INFO.fill}</div>`;
  }else{
   const grp=(t,f)=>`<div><b>${t}</b>${AB.filter(f).map(x=>`<p>${x.f} <small>${x.name}・${x.val}価</small></p>`).join('')}</div>`;
   body=`<div class="rules"><b>2つの定義</b><ol>
@@ -762,13 +1220,14 @@ function place(kind,id){
  const s=G.sel;
  if(kind==='m')s.m[id]=Math.min(6,(s.m[id]||0)+1);
  else if(kind==='c'){const x=CM[id];if(s.c!==x){s.c=x;s.nc=1;}}
- else{const x=AM[id];if(s.a!==x){s.a=x;s.na=1;}}
+ else if(kind==='a'){const x=AM[id];if(s.a!==x){s.a=x;s.na=1;}}
+ else s[kind]=id;
  sPut();renderStage();
  const z=document.querySelector(`[data-zone="${kind}"]`);if(z)z.classList.add('pop');
 }
 function removePiece(kind,id){
  const s=G.sel;
- if(kind==='m')delete s.m[id];else if(kind==='c'){s.c=null;s.nc=1;}else{s.a=null;s.na=1;}
+ if(kind==='m')delete s.m[id];else if(kind==='c'){s.c=null;s.nc=1;}else if(kind==='a'){s.a=null;s.na=1;}else s[kind]=null;
  renderStage();
 }
 function flyBack(d){
@@ -776,6 +1235,85 @@ function flyBack(d){
  g.style.transition='transform .18s ease-out';g.style.transform=`translate(${r.left}px,${r.top}px)`;
  setTimeout(()=>{g.remove();d.el.classList.remove('lift');},190);
 }
+// ---------- 線で結ぶ ----------
+let md=null;
+function mtSet(ti,bi,toggle){const s=G.sel;s.link[ti]=toggle&&s.link[ti]===bi?-1:bi;s.pick=null;sPut();drawLines();}
+document.addEventListener('pointerdown',e=>{
+ const m=e.target.closest('[data-mt]');
+ if(!m||!G||G.lock||G.done||S.screen!=='play'||e.button>0)return;
+ e.preventDefault();
+ md={el:m,r:m.dataset.mt,i:+m.dataset.i,x0:e.clientX,y0:e.clientY,on:false,pid:e.pointerId};
+ try{m.setPointerCapture(e.pointerId);}catch(err){}
+});
+document.addEventListener('pointermove',e=>{
+ const d=md;if(!d||e.pointerId!==d.pid)return;
+ if(!d.on){const dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(dx*dx+dy*dy<49)return;d.on=true;}
+ const mt=$('#mt');if(!mt)return;const R0=mt.getBoundingClientRect(),r=d.el.getBoundingClientRect();
+ drawLines({a:[r.left+r.width/2-R0.left,(d.r==='t'?r.bottom:r.top)-R0.top],b:[e.clientX-R0.left,e.clientY-R0.top],c:d.r==='t'?LC[d.i]:'#ffffff'});
+ const el=document.elementFromPoint(e.clientX,e.clientY),tg=el&&el.closest('[data-mt]');
+ document.querySelectorAll('.mc.hv').forEach(x=>{if(x!==tg)x.classList.remove('hv');});
+ if(tg&&tg.dataset.mt!==d.r)tg.classList.add('hv');
+});
+function endMt(e,cancel){
+ const d=md;if(!d||e.pointerId!==d.pid)return;md=null;
+ document.querySelectorAll('.mc.hv').forEach(x=>x.classList.remove('hv'));
+ if(cancel||!G||G.lock){drawLines();return;}
+ const s=G.sel;
+ if(d.on){
+  const el=document.elementFromPoint(e.clientX,e.clientY),tg=el&&el.closest('[data-mt]');
+  if(tg&&tg.dataset.mt!==d.r){const j=+tg.dataset.i;mtSet(d.r==='t'?d.i:j,d.r==='t'?j:d.i,false);}else drawLines();
+  return;
+ }
+ if(s.pick&&s.pick.r!==d.r){mtSet(d.r==='t'?d.i:s.pick.i,d.r==='t'?s.pick.i:d.i,true);}
+ else{s.pick=s.pick&&s.pick.r===d.r&&s.pick.i===d.i?null:{r:d.r,i:d.i};drawLines();}
+}
+document.addEventListener('pointerup',e=>endMt(e,false));
+document.addEventListener('pointercancel',e=>endMt(e,true));
+
+// ---------- メモ用紙（右はしのつまみを左に引っぱる） ----------
+let mw=0,mtool='pen',mdrag=null,mdraw=null;
+function setMW(w){mw=Math.max(0,Math.min(Math.round(w),innerWidth-56));memo.style.width=mw+'px';$('#marr').textContent=mw>0?'›':'‹';}
+function sizeMemo(){
+ const p=mcv.parentElement,W=innerWidth,H=Math.max(200,p.clientHeight||innerHeight),dpr=window.devicePixelRatio||1;
+ const w=Math.round(W*dpr),h=Math.round(H*dpr);if(mcv.width===w&&mcv.height===h)return;
+ let old=null;if(mcv.width&&mcv.height){old=document.createElement('canvas');old.width=mcv.width;old.height=mcv.height;old.getContext('2d').drawImage(mcv,0,0);}
+ mcv.width=w;mcv.height=h;mcv.style.width=W+'px';mcv.style.height=H+'px';
+ mctx.setTransform(1,0,0,1,0,0);if(old)mctx.drawImage(old,w-old.width,0);
+}
+const mtab=$('#mtab');
+mtab.addEventListener('pointerdown',e=>{e.preventDefault();mdrag={x0:e.clientX,w0:mw,on:false,pid:e.pointerId};try{mtab.setPointerCapture(e.pointerId);}catch(err){}memo.style.transition='none';});
+mtab.addEventListener('pointermove',e=>{const d=mdrag;if(!d||e.pointerId!==d.pid)return;const dx=d.x0-e.clientX;if(!d.on&&Math.abs(dx)<6)return;d.on=true;setMW(d.w0+dx);});
+function endTab(e){const d=mdrag;if(!d||e.pointerId!==d.pid)return;mdrag=null;memo.style.transition='';
+ if(!d.on)setMW(mw>0?0:Math.min(440,Math.round(innerWidth*.62)));else if(mw<50)setMW(0);}
+mtab.addEventListener('pointerup',endTab);mtab.addEventListener('pointercancel',endTab);
+mtab.addEventListener('click',e=>{if(e.detail===0)setMW(mw>0?0:Math.min(440,Math.round(innerWidth*.62)));});
+function mpos(e){const r=mcv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+function stroke(a,b){
+ const dpr=window.devicePixelRatio||1;mctx.setTransform(dpr,0,0,dpr,0,0);
+ mctx.globalCompositeOperation=mtool==='er'?'destination-out':'source-over';
+ mctx.strokeStyle='#1d2a5a';mctx.lineWidth=mtool==='er'?26:2.6;mctx.lineCap='round';mctx.lineJoin='round';
+ mctx.beginPath();mctx.moveTo(a[0],a[1]);mctx.lineTo(b[0],b[1]);mctx.stroke();
+}
+mcv.addEventListener('pointerdown',e=>{e.preventDefault();try{mcv.setPointerCapture(e.pointerId);}catch(err){}const p=mpos(e);mdraw={p,pid:e.pointerId};stroke(p,[p[0]+.1,p[1]+.1]);});
+mcv.addEventListener('pointermove',e=>{const d=mdraw;if(!d||e.pointerId!==d.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const p=mpos(ev);stroke(d.p,p);d.p=p;}});
+mcv.addEventListener('pointerup',()=>mdraw=null);mcv.addEventListener('pointercancel',()=>mdraw=null);
+memo.querySelector('.mtool').addEventListener('click',e=>{
+ const b=e.target.closest('[data-mtool]');if(!b)return;const t=b.dataset.mtool;
+ if(t==='clr'){mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,mcv.width,mcv.height);return;}
+ mtool=t;memo.querySelectorAll('[data-mtool]').forEach(x=>x.classList.toggle('on',x.dataset.mtool===t));
+});
+window.addEventListener('resize',()=>{if(!memo.hidden){sizeMemo();setMW(mw);}if(G&&G.q&&G.q.t==='match')drawLines();});
+
+// ---------- 解説パネル ----------
+function openInfo(m){
+ m=MODES[m]?m:'mix';
+ $('#itl').textContent=MODES[m].t+' の解説';$('#ibd').innerHTML=INFO[m]||INFO.mix;$('#ibd').scrollTop=0;
+ info.hidden=false;info.dataset.m=m;document.body.classList.add('io');
+ const b=$('#ibp');if(b)b.classList.add('on');
+ if(G&&G.q&&G.q.t==='match')requestAnimationFrame(()=>drawLines());
+}
+function closeInfo(){info.hidden=true;document.body.classList.remove('io');const b=$('#ibp');if(b)b.classList.remove('on');if(G&&G.q&&G.q.t==='match')requestAnimationFrame(()=>drawLines());}
+
 document.addEventListener('pointerdown',e=>{
  const t=e.target.closest('[data-drag]');
  if(!t||!G||G.lock||G.done||S.screen!=='play'||e.button>0)return;
@@ -809,7 +1347,7 @@ function endDrag(e,cancel){
  if(!d.on){if(cancel)return;if(d.from==='tray')place(d.kind,d.id);else if(d.kind!=='m')removePiece(d.kind,d.id);return;}
  const z=cancel?null:d.zone;clearZones();
  if(z&&z.dataset.zone===d.kind){d.ghost.remove();if(d.from==='tray')place(d.kind,d.id);else{d.el.classList.remove('lift');}return;}
- if(z){z.classList.add('bad');toast(d.kind==='c'?'陽イオン（＋）は左の枠へ':'陰イオン（−）は右の枠へ');setTimeout(()=>z.classList.remove('bad'),400);flyBack(d);return;}
+ if(z){z.classList.add('bad');toast({c:'陽イオン（＋）は左の枠へ',a:'陰イオン（−）は右の枠へ',acid:'酸は「酸」の枠へ',base:'塩基は「塩基」の枠へ'}[d.kind]||'ここには置けません');setTimeout(()=>z.classList.remove('bad'),400);flyBack(d);return;}
  if(d.from==='slot'){d.ghost.remove();removePiece(d.kind,d.id);return;}
  flyBack(d);
 }
@@ -838,14 +1376,20 @@ document.addEventListener('click',e=>{
   case'submit':submit();break;
   case'ans':if(G&&!G.lock){const i=Number(d.i);answer(i===G.q.correct,'',i);}break;
   case'next':goNext();break;
+  case'info':{const m=d.m||(G&&G.q&&S.screen==='play'?G.q.m:G?G.mode:'mix');if(!info.hidden&&info.dataset.m===m&&!d.m&&S.screen==='play')closeInfo();else openInfo(m);break;}
+  case'iclose':closeInfo();break;
+  case'co':{if(!G||G.lock)break;const k=d.k,mn=k==='cw'?0:1,mx=k==='cw'?12:6;G.sel[k]=Math.max(mn,Math.min(mx,G.sel[k]+Number(d.d)));sPut();renderStage();break;}
+  case'key':numKey(d.k);break;
  }
 });
 document.addEventListener('change',e=>{if(e.target.id==='hideN')$('#stud').classList.toggle('hid',e.target.checked);});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!modal.hidden){closeModal();return;}
+ if(e.key==='Escape'&&!info.hidden){closeInfo();return;}
  if(S.screen!=='play'||!G||G.done||!G.q)return;
  if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;
  const q=G.q;
+ if(q.t==='num'&&!G.lock&&e.target.tagName!=='INPUT'){if(/^[0-9.]$/.test(e.key)){numKey(e.key);return;}if(e.key==='Backspace'){e.preventDefault();numKey('bs');return;}}
  if(!G.lock&&q.t==='ch'&&/^[1-4]$/.test(e.key)){const i=Number(e.key)-1;if(i<q.choices.length)answer(i===q.correct,'',i);}
  else if(e.key==='Enter'){e.preventDefault();if(!G.lock)submit();else if(fb.classList.contains('show'))goNext();}
 });
